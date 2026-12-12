@@ -16,6 +16,10 @@
     "test:pi": "npm --prefix packages/pi test",
     "test:claude": "npm --prefix packages/claude test",
     "test": "npm run check:sync && npm run test:core && npm run test:pi && npm run test:claude",
-    "validate:claude": "claude plugin validate . && claude plugin validate ./packages/claude"
+    "validate:claude": "claude plugin validate . && claude plugin validate ./packages/claude",
+    "pack:pi": "npm run check:sync && npm pack ./packages/pi --dry-run",
+    "pack:claude": "npm run check:sync && npm pack ./packages/claude --dry-run",
+    "publish:pi": "npm run check:sync && npm run test:pi && npm publish ./packages/pi --access public",
+    "publish:claude": "npm run check:sync && npm run test:claude && npm run validate:claude && npm publish ./packages/claude --access public"
   }
 }

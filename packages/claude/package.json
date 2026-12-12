@@ -18,7 +18,12 @@
   "author": "Caleb Oller",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/caleboller/claude-log-memory.git"
+    "url": "git+https://github.com/caleboller/log-memory.git",
+    "directory": "packages/claude"
+  },
+  "homepage": "https://github.com/caleboller/log-memory/tree/main/packages/claude#readme",
+  "bugs": {
+    "url": "https://github.com/caleboller/log-memory/issues"
   },
   "bin": {
     "claude-log-memory": "./src/cli.ts"

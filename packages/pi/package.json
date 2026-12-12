@@ -18,11 +18,12 @@
   "author": "Caleb Oller",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/caleboller/pi-log-memory.git"
+    "url": "git+https://github.com/caleboller/log-memory.git",
+    "directory": "packages/pi"
   },
-  "homepage": "https://github.com/caleboller/pi-log-memory#readme",
+  "homepage": "https://github.com/caleboller/log-memory/tree/main/packages/pi#readme",
   "bugs": {
-    "url": "https://github.com/caleboller/pi-log-memory/issues"
+    "url": "https://github.com/caleboller/log-memory/issues"
   },
   "pi": {
     "extensions": ["./index.ts"]

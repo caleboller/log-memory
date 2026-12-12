@@ -6,8 +6,8 @@
     "name": "Caleb Oller",
     "url": "https://github.com/caleboller"
   },
-  "homepage": "https://github.com/caleboller/claude-log-memory",
-  "repository": "https://github.com/caleboller/claude-log-memory",
+  "homepage": "https://github.com/caleboller/log-memory/tree/main/packages/claude",
+  "repository": "https://github.com/caleboller/log-memory",
   "license": "MIT",
   "keywords": [
     "memory",

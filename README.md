@@ -50,6 +50,14 @@ npm test
 
 # Validate Claude Code marketplace & plugin manifests
 npm run validate:claude
+
+# Preview publish tarballs (verifies core sync first)
+npm run pack:pi
+npm run pack:claude
+
+# Publish packages to npm (guards sync + tests first)
+npm run publish:pi
+npm run publish:claude
 ```
 
 ## Adding a New Harness (e.g., Codex, OpenCode)
