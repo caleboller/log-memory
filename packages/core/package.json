@@ -1,0 +1,17 @@
+{
+  "name": "@log-memory/core",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Shared zero-dependency SQLite FTS5 + DAG + secret scrubbing + 5-layer read-only SQL core engine for log-memory harnesses.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "node --no-warnings --test test/*.test.ts"
+  }
+}

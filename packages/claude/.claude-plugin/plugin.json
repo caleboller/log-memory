@@ -1,0 +1,31 @@
+{
+  "name": "log-memory",
+  "version": "0.1.0",
+  "description": "Zero-dependency Claude Code memory by searching raw session logs (including subagents & branches) via SQLite FTS5, verbatim turn reads, and read-only SQL.",
+  "author": {
+    "name": "Caleb Oller",
+    "url": "https://github.com/caleboller"
+  },
+  "homepage": "https://github.com/caleboller/claude-log-memory",
+  "repository": "https://github.com/caleboller/claude-log-memory",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "session-search",
+    "fts5",
+    "sqlite",
+    "claude-code",
+    "mcp",
+    "bitter-lesson"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {
+    "log-memory": {
+      "command": "node",
+      "args": [
+        "--no-warnings",
+        "${CLAUDE_PLUGIN_ROOT}/src/cli.ts"
+      ]
+    }
+  }
+}

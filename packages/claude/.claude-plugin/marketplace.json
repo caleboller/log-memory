@@ -1,0 +1,20 @@
+{
+  "name": "claude-log-memory",
+  "description": "Zero-dependency Claude Code memory plugin powered by SQLite FTS5, verbatim session reads, and read-only SQL",
+  "owner": {
+    "name": "Caleb Oller",
+    "url": "https://github.com/caleboller"
+  },
+  "plugins": [
+    {
+      "name": "log-memory",
+      "description": "Zero-dependency Claude Code memory by searching raw session logs (including subagents & branches) via SQLite FTS5, verbatim turn reads, and read-only SQL.",
+      "version": "0.1.0",
+      "source": "./",
+      "author": {
+        "name": "Caleb Oller",
+        "url": "https://github.com/caleboller"
+      }
+    }
+  ]
+}

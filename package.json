@@ -1,0 +1,21 @@
+{
+  "name": "log-memory-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Zero-dependency local log-memory monorepo: shared SQLite FTS5 + verbatim read + read-only SQL engine for coding agent harnesses (Pi, Claude Code, and beyond).",
+  "type": "module",
+  "license": "MIT",
+  "author": "Caleb Oller",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "sync:core": "node scripts/sync-core.mjs",
+    "check:sync": "node scripts/sync-core.mjs --check",
+    "test:core": "node --no-warnings --test packages/core/test/*.test.ts",
+    "test:pi": "npm --prefix packages/pi test",
+    "test:claude": "npm --prefix packages/claude test",
+    "test": "npm run check:sync && npm run test:core && npm run test:pi && npm run test:claude",
+    "validate:claude": "claude plugin validate . && claude plugin validate ./packages/claude"
+  }
+}
