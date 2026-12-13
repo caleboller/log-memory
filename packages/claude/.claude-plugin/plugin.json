@@ -9,6 +9,9 @@
   "homepage": "https://github.com/caleboller/log-memory/tree/main/packages/claude",
   "repository": "https://github.com/caleboller/log-memory",
   "license": "MIT",
+  "network": {
+    "hosts": []
+  },
   "keywords": [
     "memory",
     "session-search",
