@@ -56,28 +56,35 @@ We ran **4 complementary benchmarks** (`LoCoMo`, `LongMemEval`, `CodeMemBench`, 
 
 Requires **Node.js >= 22.13.0** (`node:sqlite` built-in). Zero `npm install` needed.
 
-### Load as a Claude Code plugin
+### Install as a Claude Code plugin (recommended)
 
-```bash
-claude --plugin-dir /path/to/claude-log-memory
-```
-
-Or install from a marketplace (Claude Code 2.1.275+):
+Install directly from GitHub via Claude Code's plugin marketplace:
 
 ```text
-/plugin install log-memory --marketplace caleboller/claude-log-memory
+/plugin marketplace add caleboller/log-memory
+/plugin install log-memory@log-memory
 ```
 
-### Use as a standalone MCP server
+Or load a local clone directly:
 
-Add to `.mcp.json` or `~/.claude.json`:
+```bash
+claude --plugin-dir /path/to/log-memory/packages/claude
+```
+
+### Use as a standalone MCP server (via npm)
+
+```bash
+claude mcp add log-memory -- npx -y claude-log-memory
+```
+
+Or add directly to `.mcp.json` / `~/.claude.json`:
 
 ```json
 {
   "mcpServers": {
     "log-memory": {
-      "command": "node",
-      "args": ["--no-warnings", "/path/to/claude-log-memory/src/cli.ts"]
+      "command": "npx",
+      "args": ["-y", "claude-log-memory"]
     }
   }
 }
