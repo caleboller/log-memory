@@ -8,7 +8,7 @@ import { LogIndex, type LogIndexOptions } from "./indexer.ts";
 import { TOOL_DEFINITIONS, executeTool } from "./tools.ts";
 
 export const SERVER_NAME = "log-memory";
-export const SERVER_VERSION = "0.1.0";
+export const SERVER_VERSION = "0.1.1";
 
 const SERVER_INSTRUCTIONS =
   "Read-only search over past Claude Code session logs and subagents (FTS5, verbatim byte-offset reads, read-only SQL). " +
