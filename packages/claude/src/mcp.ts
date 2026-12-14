@@ -29,6 +29,11 @@ export class McpStdioServer {
   private readonly syncDebounceMs: number;
   private framing: "newline" | "content-length" = "newline";
   private recvBuf: Buffer = Buffer.alloc(0);
+  /** Pending background startup sync; null once it has settled. */
+  private warmup: Promise<void> | null = null;
+  /** Requests held behind the startup sync; null when nothing is waiting. */
+  private deferred: JsonRpcRequest[] | null = null;
+  private stdinEnded = false;
 
   constructor(opts: LogIndexOptions & { syncDebounceMs?: number } = {}) {
     this.index = new LogIndex(opts);
@@ -197,32 +202,78 @@ export class McpStdioServer {
       });
       return;
     }
+    // A tool call that arrives while the startup sync is still running waits
+    // for it, so it never sees a partial index. Anything received behind it is
+    // queued too, keeping responses in request order. Until then initialize,
+    // tools/list and ping are answered immediately.
+    if (this.deferred) {
+      this.deferred.push(parsed);
+      return;
+    }
+    if (this.warmup && parsed.method === "tools/call" && parsed.id !== undefined) {
+      this.deferred = [parsed];
+      void this.warmup.then(() => this.flushDeferred());
+      return;
+    }
+
     const resp = this.handleMessage(parsed);
     if (resp !== null) {
       this.writeResponse(resp);
     }
   }
 
-  start(): void {
-    // Warm up the index lazily on startup (fast incremental sync)
-    try {
-      this.ensureFreshSync();
-    } catch {
-      /* handled on first tool call */
+  private flushDeferred(): void {
+    const queued = this.deferred ?? [];
+    this.deferred = null;
+    for (const msg of queued) {
+      const resp = this.handleMessage(msg);
+      if (resp !== null) this.writeResponse(resp);
     }
+    if (this.stdinEnded) this.shutdown();
+  }
 
+  private shutdown(): void {
+    this.index.close();
+    process.exit(0);
+  }
+
+  /**
+   * Sync in the background, yielding to the event loop between files, so a
+   * first-run build of a large corpus cannot delay the MCP handshake.
+   */
+  private startWarmup(): void {
+    this.warmup = this.index
+      .syncAllAsync()
+      .then(
+        () => {
+          this.lastSyncAtMs = Date.now();
+        },
+        (e) => {
+          // Left for the next tool call's deltaSync to retry.
+          process.stderr.write(
+            `[claude-log-memory] startup sync warning: ${(e as Error).message}\n`,
+          );
+        },
+      )
+      .finally(() => {
+        this.warmup = null;
+      });
+  }
+
+  start(): void {
     process.stdin.on("data", (chunk: Buffer) => {
       this.recvBuf = this.recvBuf.length === 0 ? chunk : Buffer.concat([this.recvBuf, chunk]);
       this.processBuffer();
     });
 
-    const shutdown = (): void => {
-      this.index.close();
-      process.exit(0);
-    };
+    process.stdin.on("end", () => {
+      this.stdinEnded = true;
+      // Finish calls already queued behind the startup sync before exiting.
+      if (!this.deferred) this.shutdown();
+    });
+    process.on("SIGINT", () => this.shutdown());
+    process.on("SIGTERM", () => this.shutdown());
 
-    process.stdin.on("end", shutdown);
-    process.on("SIGINT", shutdown);
-    process.on("SIGTERM", shutdown);
+    this.startWarmup();
   }
 }
