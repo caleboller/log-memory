@@ -9,7 +9,7 @@
     {
       "name": "log-memory",
       "description": "Zero-dependency Claude Code memory by searching raw session logs (including subagents & branches) via SQLite FTS5, verbatim turn reads, and read-only SQL.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "source": "./",
       "author": {
         "name": "Caleb Oller",

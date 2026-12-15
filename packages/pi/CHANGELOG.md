@@ -2,6 +2,11 @@
 
 All notable changes to `pi-log-memory` will be documented in this file.
 
+## [0.3.2] - 2026-12-15
+
+### Changed
+- `sessions_search` prompt guidelines now say when to search (before answering about earlier work, and for specifics a compaction summary dropped), to report the latest state of a decision, and to say so when nothing is found. `sessions_query` lists the main `sessions` and `turns` columns in its description. Wording ported from `claude-log-memory` 0.1.2, where it was benchmarked; not separately benchmarked on pi.
+
 ## [0.3.1] - 2026-12-12
 
 ### Documentation

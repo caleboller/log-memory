@@ -1,6 +1,6 @@
 ---
 name: log-memory
-description: Search and read past Claude Code session transcripts (including subagents, branches, and compacted history) via SQLite FTS5, verbatim reads, and read-only SQL. Use whenever recalling prior decisions, debugging recurring errors, checking what changed over time, or verifying past project history.
+description: Search and read the verbatim record of past Claude Code sessions (including subagents, branches, and the part of this conversation from before a compaction summary) via SQLite FTS5, verbatim reads, and read-only SQL. Use before answering any question about earlier work — what was decided, found, tried, built or preferred — and to recover specifics that a compaction summary or memory note dropped.
 ---
 
 # Log Memory — Session Transcript Recall

@@ -59,7 +59,7 @@ export const TOOL_DEFINITIONS: McpToolDefinition[] = [
   {
     name: "sessions_search",
     description:
-      "BM25 full-text search across past Claude Code sessions and subagents (FTS5, automatic punctuation fallback, and cross-turn session rollup on sparse hits). Use sort='newest' for superseded decisions and active_branch_only=true to exclude rewound branches.",
+      "BM25 full-text search across past Claude Code sessions and subagents, including turns of the current conversation from before a compaction summary (FTS5, automatic punctuation fallback, and cross-turn session rollup on sparse hits). Use it to recover details a summary or memory note dropped. Use sort='newest' for superseded decisions and active_branch_only=true to exclude rewound branches.",
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,
@@ -115,7 +115,7 @@ export const TOOL_DEFINITIONS: McpToolDefinition[] = [
   {
     name: "sessions_query",
     description:
-      "Run strictly read-only SQLite SELECT/WITH over sessions, turns, turns_fts, schema_info. Use for counts, groupings, timelines, and cross-session analytics.",
+      "Run strictly read-only SQLite SELECT/WITH over sessions(id, cwd, project, git_branch, name, started_at, updated_at, is_subagent, parent_session, turns), turns(session_id, seq, ts, type, role, tool_name, is_on_active_branch, content_text), turns_fts, schema_info. Use for counts, groupings, timelines, and cross-session analytics.",
     annotations: {
       readOnlyHint: true,
       destructiveHint: false,

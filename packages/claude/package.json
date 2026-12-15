@@ -1,6 +1,6 @@
 {
   "name": "claude-log-memory",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Zero-dependency Claude Code plugin & MCP server: give Claude Code memory by searching its own raw session logs (including subagents & branches) via SQLite FTS5, verbatim reads, and read-only SQL.",
   "keywords": [
     "claude-code",
